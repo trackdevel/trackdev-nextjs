@@ -7,6 +7,7 @@ import { Link2, Loader2, Search } from "lucide-react";
 import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { stripRawHtml } from "./markdownPlugins";
 
 const MDEditor = dynamic(() => import("@uiw/react-md-editor"), { ssr: false });
 
@@ -14,6 +15,8 @@ const MDPreview = dynamic(
   () => import("@uiw/react-md-editor").then((mod) => mod.default.Markdown),
   { ssr: false },
 );
+
+const PREVIEW_OPTIONS = { pluginsFilter: stripRawHtml };
 
 // =============================================================================
 // REFERENCE PICKER (dropdown content for the toolbar command)
@@ -281,6 +284,7 @@ export function MarkdownEditor({
         preview="edit"
         textareaProps={{ placeholder }}
         extraCommands={extraCommands}
+        previewOptions={PREVIEW_OPTIONS}
       />
     </div>
   );
@@ -294,7 +298,7 @@ export function MarkdownPreview({ source }: MarkdownPreviewProps) {
   const { resolvedTheme } = useTheme();
   return (
     <div data-color-mode={resolvedTheme}>
-      <MDPreview source={source} />
+      <MDPreview source={source} pluginsFilter={stripRawHtml} />
     </div>
   );
 }
