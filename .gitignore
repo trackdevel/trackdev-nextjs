@@ -40,7 +40,7 @@ android/
 .env.local
 .env.development.local
 .env.test.local
-.env.production.local
+.env.prod
 
 # IDE
 .idea/
@@ -72,3 +72,4 @@ coverage/
 
 # Misc
 *.pem
+.agents/hooks.json
