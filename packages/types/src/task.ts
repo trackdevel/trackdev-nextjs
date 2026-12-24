@@ -335,7 +335,8 @@ export interface TaskDetail extends Task {
 export interface PullRequestChangeBase {
   id: number;
   pullRequestId: string;
-  githubUser: string;
+  /** Missing when GitHub does not confirm who did it */
+  githubUser?: string;
   authorFullName?: string;
   changedAt: string;
   type: string;
@@ -365,7 +366,7 @@ export interface PullRequestClosedChange extends PullRequestChangeBase {
  */
 export interface PullRequestMergedChange extends PullRequestChangeBase {
   type: "pr_merged";
-  mergedBy: string;
+  mergedBy?: string;
   mergedByFullName?: string;
 }
 
